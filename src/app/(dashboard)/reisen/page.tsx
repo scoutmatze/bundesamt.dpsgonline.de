@@ -40,7 +40,8 @@ export default function ReisenPage() {
         <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
           {trips.filter((t:any)=>t.status!=="SUBMITTED").length>0 && <div style={{fontSize:12,fontWeight:600,color:"#5c5850",textTransform:"uppercase",letterSpacing:0.6,marginBottom:-4}}>Offen</div>}
           {trips.filter((t:any)=>t.status!=="SUBMITTED").map((t: any) => {
-            const total = (t.receipts||[]).reduce((s:number,r:any) => s + r.amount, 0);
+            const receiptTotal = (t.receipts||[]).reduce((s:number,r:any) => s + r.amount, 0);
+            const total = t.travelMode==="PRIVAT_PKW"?(t.kmAmount||0)+receiptTotal:receiptTotal;
             const pending = (t.receipts||[]).filter((r:any)=>r.amount===0).length;
             const isEmailTrip = t.purpose?.startsWith("Beleg:");
             return (
@@ -65,7 +66,8 @@ export default function ReisenPage() {
         {trips.filter((t:any)=>t.status==="SUBMITTED").length>0 && <>
             <div style={{fontSize:12,fontWeight:600,color:"#5c5850",textTransform:"uppercase",letterSpacing:0.6,marginTop:20,marginBottom:-4}}>Eingereicht</div>
             {trips.filter((t:any)=>t.status==="SUBMITTED").map((t: any) => {
-            const total = (t.receipts||[]).reduce((s:number,r:any) => s + r.amount, 0);
+            const receiptTotal = (t.receipts||[]).reduce((s:number,r:any) => s + r.amount, 0);
+            const total = t.travelMode==="PRIVAT_PKW"?(t.kmAmount||0)+receiptTotal:receiptTotal;
             return (
               <Link key={t.id} href={`/reisen/${t.id}`} style={{ background:"#f5f3ef", borderRadius:12, padding:"16px 20px", border:"1px solid #d4d0c8", display:"flex", alignItems:"center", gap:16, textDecoration:"none", color:"inherit", opacity:0.7 }}>
                 <div style={{ width:40, height:40, borderRadius:8, background:"#d1fae5", display:"flex", alignItems:"center", justifyContent:"center", fontSize:18 }}>✓</div>
