@@ -33,7 +33,7 @@ export default function DashboardPage() {
           total: tripsArr.length,
           draft: tripsArr.filter((t: any) => t.status === "DRAFT").length,
           pending: tripsArr.reduce((sum: number, t: any) => sum + (t.receipts || []).filter((r: any) => r.amount === 0).length, 0),
-          totalAmount: tripsArr.reduce((sum: number, t: any) => sum + (t.receipts || []).reduce((s: number, r: any) => s + r.amount, 0), 0),
+          totalAmount: tripsArr.reduce((sum: number, t: any) => { const receiptTotal = (t.receipts || []).reduce((s: number, r: any) => s + r.amount, 0); return sum + (t.travelMode==="PRIVAT_PKW"?(t.kmAmount||0)+receiptTotal:receiptTotal); }, 0),
         },
         sachkosten: {
           total: skArr.length,
